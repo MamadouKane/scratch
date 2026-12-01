@@ -254,6 +254,7 @@ fin</pre></div>
       <li>Clique sur le sprite <b>Apple</b>.</li>
       <li>Le bloc vert <b>nombre aléatoire</b> (<span class="where" style="background:#40bf4a">Opérateurs</span>) se glisse dans la case <b>x</b> du bloc bleu <b>aller à</b>. Il y en a 3 : un au début, un dans chaque <b>si</b>. Dans le <b>premier aller à</b>, mets-en aussi un dans la case <b>y</b> (entre 0 et 170).</li>
       <li>Dans le menu de <b>touche le … ?</b> (<span class="where" style="background:#4cb0d8">Capteurs</span>), choisis <b>Bowl</b>.</li>
+      <li>Le bloc rose <b>jouer le son Chomp</b> est dans <span class="where" style="background:#cf63cf">Son</span>. La pomme a déjà le son Chomp.</li>
       <li><b>ordonnée y</b> est le dernier bloc rond de <span class="where" style="background:#4c97ff">Mouvement</span>. Le signe <b>&lt;</b> est dans <span class="where" style="background:#40bf4a">Opérateurs</span>.</li>
     </ol>
     <p class="for sp-apple"><span class="dot"></span>Ce code va dans le sprite <b>Apple</b> (la pomme)</p>
@@ -263,6 +264,7 @@ répéter indéfiniment
 ajouter (-5) à y
 si &lt;touche le [Bowl v] ?&gt; alors
 ajouter (1) à [Score v]
+jouer le son [Chomp v]
 aller à x: (nombre aléatoire entre (-200) et (200)) y: (170)
 fin
 si &lt;(ordonnée y) &lt; (-160)&gt; alors
@@ -270,7 +272,7 @@ aller à x: (nombre aléatoire entre (-200) et (200)) y: (170)
 fin
 fin</pre></div>
     <p class="how">💡 Au début, la pomme se place à un endroit choisi au hasard dans le haut de la scène : ainsi, les objets ne tombent pas tous en même temps. Elle descend de 5 pas à chaque tour (<b>-5</b> = vers le bas).<br>
-    <b>1er si</b> : la calebasse l'attrape ➜ +1 point, et la pomme <b>remonte tout de suite</b> en haut. Comme elle ne touche plus la calebasse, le point ne compte qu'<b>une seule fois</b>.<br>
+    <b>1er si</b> : la calebasse l'attrape ➜ +1 point, le son <b>Chomp</b> (« miam ! »), et la pomme <b>remonte tout de suite</b> en haut. Comme elle ne touche plus la calebasse, le point ne compte qu'<b>une seule fois</b>.<br>
     <b>2e si</b> : la pomme est ratée et arrive tout en bas ➜ elle remonte en haut, sans point.</p>
     <p class="testbox"><b>Teste :</b> drapeau vert 🏁. Attrape la pomme : le score monte de 1. Rate-la : elle retombe d'en haut.</p>
   </section>
@@ -304,6 +306,7 @@ répéter indéfiniment
 ajouter (-5) à y
 si &lt;touche le [Bowl v] ?&gt; alors
 ajouter (1) à [Score v]
+jouer le son [Chomp v]
 aller à x: (nombre aléatoire entre (-200) et (200)) y: (170)
 fin
 si &lt;(ordonnée y) &lt; (-160)&gt; alors
@@ -321,7 +324,8 @@ fin</pre></div>
     <div class="head"><span class="stepnum">4</span><h2>Le caillou fait perdre 3 points</h2></div>
     <ol class="todo">
       <li>Clique sur le sprite <b>Apple</b>. Glisse son script sur le sprite <b>Rocks</b>, comme à l'étape 3.</li>
-      <li>Clique sur le sprite <b>Rocks</b>. Dans le premier <b>si</b>, change <b>1</b> en <b>-3</b>. C'est le seul changement !</li>
+      <li>Clique sur le sprite <b>Rocks</b>. Dans le premier <b>si</b>, change <b>1</b> en <b>-3</b>.</li>
+      <li>Enlève le bloc rose <b>jouer le son Chomp</b> : le caillou ne se mange pas ! (Glisse-le vers la gauche, dans la liste des blocs.)</li>
     </ol>
     <p class="for sp-rock"><span class="dot"></span>Ce code va dans le sprite <b>Rocks</b> (le caillou)</p>
     <div class="code sp-rock"><pre class="blocks">quand @greenFlag est cliqué
@@ -449,6 +453,7 @@ répéter indéfiniment
 ajouter (-5) à y
 si &lt;touche le [Bowl v] ?&gt; alors
 ajouter (1) à [Score v]
+jouer le son [Chomp v]
 aller à x: (nombre aléatoire entre (-200) et (200)) y: (170)
 fin
 si &lt;(ordonnée y) &lt; (-160)&gt; alors
@@ -462,6 +467,7 @@ répéter indéfiniment
 ajouter (-5) à y
 si &lt;touche le [Bowl v] ?&gt; alors
 ajouter (1) à [Score v]
+jouer le son [Chomp v]
 aller à x: (nombre aléatoire entre (-200) et (200)) y: (170)
 fin
 si &lt;(ordonnée y) &lt; (-160)&gt; alors

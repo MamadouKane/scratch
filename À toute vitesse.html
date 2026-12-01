@@ -133,7 +133,7 @@ figcaption b.n{display:inline-grid;place-items:center;width:22px;height:22px;bor
 
   <section>
     <div class="game">
-      <svg viewBox="0 0 480 360" role="img" aria-label="Aperçu du jeu : le chat part à gauche, deux crabes montent et descendent, l'arrivée est à droite">
+      <svg viewBox="0 0 480 360" role="img" aria-label="Aperçu du jeu : le chat part à gauche, trois crabes montent et descendent, l'arrivée est à droite">
         <rect width="480" height="360" fill="#8fd3ff"/>
         <rect x="420" y="0" width="60" height="360" fill="#ffe48a"/>
         <g fill="#2b2440"><rect x="420" y="0" width="12" height="12"/><rect x="432" y="12" width="12" height="12"/><rect x="420" y="24" width="12" height="12"/><rect x="432" y="36" width="12" height="12"/><rect x="420" y="48" width="12" height="12"/><rect x="432" y="60" width="12" height="12"/></g>
@@ -143,17 +143,19 @@ figcaption b.n{display:inline-grid;place-items:center;width:22px;height:22px;bor
         <text x="40" y="196" font-size="40" text-anchor="middle">🐱</text>
         <path d="M70 182 H150" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><text x="155" y="189" fill="#fff" font-size="20" font-weight="800">→</text>
         <text x="180" y="110" font-size="38" text-anchor="middle">🦀</text>
-        <text x="320" y="270" font-size="38" text-anchor="middle">🦀</text>
-        <path d="M180 125 V270 M320 110 V250" stroke="#e0483e" stroke-width="3" stroke-dasharray="5 6"/>
+        <text x="250" y="270" font-size="38" text-anchor="middle">🦀</text>
+        <text x="330" y="140" font-size="38" text-anchor="middle">🦀</text>
+        <path d="M180 125 V300 M250 60 V250 M330 155 V320" stroke="#e0483e" stroke-width="3" stroke-dasharray="5 6"/>
         <text x="196" y="200" fill="#e0483e" font-size="22" font-weight="800">↕</text>
-        <text x="336" y="190" fill="#e0483e" font-size="22" font-weight="800">↕</text>
+        <text x="266" y="160" fill="#e0483e" font-size="22" font-weight="800">↕</text>
+        <text x="346" y="230" fill="#e0483e" font-size="22" font-weight="800">↕</text>
       </svg>
       <div style="display:grid;gap:10px">
         <h2>Le but du jeu</h2>
         <p class="goal">Avec les <b>flèches du clavier</b>, amène le chat jusqu'à l'<b>arrivée</b>, à droite. Tu as <b>3 vies</b> et <b>60 secondes</b>. Si un crabe te touche, tu perds une vie et tu repars du début.</p>
         <div class="setup">
           <span class="chip">Joueur : le chat <b>Sprite1</b></span>
-          <span class="chip">Obstacles : <b>Crab</b> et <b>Crab2</b></span>
+          <span class="chip">Obstacles : <b>Crab</b>, <b>Crab2</b>, <b>Crab3</b></span>
           <span class="chip">2 variables : <b>Vies</b>, <b>Temps</b></span>
         </div>
       </div>
@@ -219,7 +221,7 @@ figcaption b.n{display:inline-grid;place-items:center;width:22px;height:22px;bor
           <text x="60" y="92" font-size="30" text-anchor="middle">🐱</text>
           <text x="60" y="118" font-weight="800" font-size="12" text-anchor="middle" fill="#2b2440">Sprite1</text>
           <rect class="s-field" x="118" y="40" width="84" height="88" rx="8"/><text x="160" y="92" font-size="30" text-anchor="middle">🦀</text><text class="s-tx" x="160" y="118" text-anchor="middle">Crab</text>
-          <rect class="s-field" x="218" y="40" width="84" height="88" rx="8"/><text x="260" y="92" font-size="30" text-anchor="middle">🦀</text><text class="s-tx" x="260" y="118" text-anchor="middle">Crab2</text>
+          <rect class="s-field" x="218" y="40" width="84" height="88" rx="8"/><text x="260" y="92" font-size="30" text-anchor="middle">🦀</text><text class="s-tx" x="260" y="118" text-anchor="middle">Crab2, Crab3</text>
           <text class="s-ac" x="60" y="148" text-anchor="middle">↑ contour bleu</text>
           <text class="s-tx" x="160" y="174" text-anchor="middle">Contour bleu = sprite choisi.</text>
           <text class="s-mu" x="160" y="188" text-anchor="middle">Les blocs que tu poses sont pour lui.</text>
@@ -239,10 +241,10 @@ figcaption b.n{display:inline-grid;place-items:center;width:22px;height:22px;bor
     <p class="for sp-cat"><span class="dot"></span>Ce code va dans le sprite <b>Sprite1</b> (le chat)</p>
     <div class="code sp-cat"><pre class="blocks">quand @greenFlag est cliqué
 mettre [Vies v] à (3)
-mettre la taille à (40) % de la taille initiale
+mettre la taille à (30) % de la taille initiale
 fixer le sens de rotation [gauche-droite v]
 aller à x: (-200) y: (0)</pre></div>
-    <p class="how">💡 Au début de chaque partie : le chat a <b>3 vies</b>, il devient plus petit, et il se place <b>tout à gauche</b> (x = -200). C'est la ligne de départ.</p>
+    <p class="how">💡 Au début de chaque partie : le chat a <b>3 vies</b>, il devient tout petit (30 %) pour pouvoir passer entre les crabes, et il se place <b>tout à gauche</b> (x = -200). C'est la ligne de départ.</p>
     <p class="testbox"><b>Teste :</b> drapeau vert 🏁. Le chat est petit, à gauche, et « Vies 3 » s'affiche.</p>
   </section>
 
@@ -283,15 +285,17 @@ fin</pre>
     <div class="head"><span class="stepnum">3</span><h2>Les crabes montent et descendent</h2></div>
     <ol class="todo">
       <li>Clique sur le sprite <b>Crab</b> et pose ces <b>2 scripts</b>.</li>
-      <li><b>abscisse x</b> est un bloc rond tout en bas de <span class="where" style="background:#4c97ff">Mouvement</span>. Glisse-le dans la case <b>x</b> du bloc <b>glisser</b>.</li>
+      <li><b>mettre x à</b> et <b>abscisse x</b> sont dans <span class="where" style="background:#4c97ff">Mouvement</span>. Glisse le bloc rond <b>abscisse x</b> dans la case <b>x</b> des blocs <b>glisser</b>.</li>
       <li>Dans <b>envoyer à tous</b>, crée un <b>Nouveau message</b> appelé <b>touché</b>.</li>
     </ol>
     <p class="for sp-crab"><span class="dot"></span>Ces 2 codes vont dans le sprite <b>Crab</b> (le crabe)</p>
     <div class="code sp-crab">
 <pre class="blocks">quand @greenFlag est cliqué
+mettre la taille à (35) % de la taille initiale
+mettre x à (-90)
 répéter indéfiniment
-glisser en (2) secondes à x: (abscisse x) y: (130)
-glisser en (2) secondes à x: (abscisse x) y: (-130)
+glisser en (1.3) secondes à x: (abscisse x) y: (130)
+glisser en (1.3) secondes à x: (abscisse x) y: (-130)
 fin</pre>
 <pre class="blocks">quand @greenFlag est cliqué
 répéter indéfiniment
@@ -301,7 +305,7 @@ attendre (1) secondes
 fin
 fin</pre>
     </div>
-    <p class="how">💡 Script de gauche : le crabe <b>glisse en haut, puis en bas</b>, sans arrêt. Il met <b>2 secondes</b> pour chaque trajet. <b>abscisse x</b> veut dire « reste à ta place de gauche à droite ».<br>Script de droite : si le crabe touche le chat, il envoie le message <b>touché</b> au chat.</p>
+    <p class="how">💡 Script de gauche : le crabe devient plus petit, se place à <b>x = -90</b>, puis <b>glisse en haut, puis en bas</b>, sans arrêt. Il met <b>1.3 seconde</b> pour chaque trajet. <b>abscisse x</b> veut dire « reste à ta place de gauche à droite ».<br>Script de droite : si le crabe touche le chat, il envoie le message <b>touché</b> au chat.</p>
 
     <div class="figs">
       <figure>
@@ -319,44 +323,60 @@ fin</pre>
           <defs><marker id="arrD" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#855cd6"/></marker></defs>
           <rect class="s-field" x="236" y="20" width="70" height="74" rx="8"/>
           <text x="271" y="64" font-size="28" text-anchor="middle">🦀</text><text class="s-ac" x="271" y="86" text-anchor="middle">Crab2</text>
-          <text class="s-mu" x="160" y="146" text-anchor="middle">Crab2 a déjà les 2 scripts du crabe !</text>
+          <text class="s-mu" x="160" y="146" text-anchor="middle">refais-le une 2e fois pour avoir Crab3</text>
         </svg>
-        <figcaption><b class="n">!</b>Pour avoir <b>un 2e crabe</b> : clic droit sur le sprite <b>Crab</b> ➜ <b>dupliquer</b>. <b>Crab2</b> apparaît avec le même code. Dans <b>Crab2</b>, change juste les deux <b>2</b> en <b>1.7</b> : il va un peu plus vite, et les crabes ne bougent plus ensemble.</figcaption>
+        <figcaption><b class="n">!</b>Pour avoir <b>3 crabes</b> : clic droit sur le sprite <b>Crab</b> ➜ <b>dupliquer</b>, <b>2 fois</b>. <b>Crab2</b> et <b>Crab3</b> apparaissent avec le même code. Ensuite, change <b>3 nombres</b> dans le premier script de chaque copie (voir le tableau).</figcaption>
       </figure>
       <figure>
-        <svg class="stage" viewBox="0 0 480 380" role="img" aria-label="Où placer le chat et les deux crabes">
+        <svg class="stage" viewBox="0 0 480 400" role="img" aria-label="Places des trois crabes et zones où le chat peut s'arrêter">
           <rect x="0" y="0" width="480" height="360" rx="8" fill="#8fd3ff"/>
           <rect x="440" y="0" width="40" height="360" fill="#ffe48a"/>
-          <text x="40" y="196" font-size="34" text-anchor="middle">🐱</text>
-          <text x="40" y="226" fill="#2b2440" font-weight="800" font-size="15" text-anchor="middle">départ</text>
-          <text x="180" y="110" font-size="34" text-anchor="middle">🦀</text><text x="180" y="80" fill="#2b2440" font-weight="800" font-size="15" text-anchor="middle">Crab</text>
-          <text x="320" y="270" font-size="34" text-anchor="middle">🦀</text><text x="320" y="300" fill="#2b2440" font-weight="800" font-size="15" text-anchor="middle">Crab2</text>
-          <path d="M180 120 V300 M320 60 V250" stroke="#e0483e" stroke-width="3" stroke-dasharray="5 6"/>
+          <g fill="#7cd67a" opacity=".55"><rect x="0" y="0" width="127" height="360"/><rect x="174" y="0" width="63" height="360"/><rect x="284" y="0" width="63" height="360"/></g>
+          <g fill="#2b2440" font-weight="800" font-size="13" text-anchor="middle"><text x="50" y="345">zone sûre</text><text x="205" y="345">zone sûre</text><text x="315" y="345">zone sûre</text></g>
+          <text x="40" y="196" font-size="26" text-anchor="middle">🐱</text>
+          <text x="150" y="110" font-size="30" text-anchor="middle">🦀</text><text x="150" y="80" fill="#2b2440" font-weight="800" font-size="14" text-anchor="middle">x = -90</text>
+          <text x="260" y="270" font-size="30" text-anchor="middle">🦀</text><text x="260" y="300" fill="#2b2440" font-weight="800" font-size="14" text-anchor="middle">x = 20</text>
+          <text x="370" y="150" font-size="30" text-anchor="middle">🦀</text><text x="370" y="120" fill="#2b2440" font-weight="800" font-size="14" text-anchor="middle">x = 130</text>
+          <path d="M150 120 V320 M260 40 V250 M370 160 V330" stroke="#e0483e" stroke-width="3" stroke-dasharray="5 6"/>
           <text x="460" y="190" fill="#2b2440" font-weight="800" font-size="15" text-anchor="middle" transform="rotate(-90 460 190)">ARRIVÉE (x &gt; 200)</text>
-          <text class="s-mu" x="240" y="376" text-anchor="middle">les crabes au milieu, bien séparés</text>
+          <text class="s-mu" x="240" y="384" text-anchor="middle">en vert : le chat peut s'y arrêter sans être touché</text>
         </svg>
-        <figcaption><b class="n">!</b>Sur la scène, <b>glisse les 2 crabes</b> au milieu, l'un plus à gauche, l'autre plus à droite. Ils gardent cette place de gauche à droite et font juste haut-bas.</figcaption>
+        <figcaption><b class="n">!</b>Chaque crabe a sa place fixe. Entre deux crabes, il y a une <b>zone sûre</b> (en vert) : le chat peut s'y arrêter, attendre que le crabe suivant soit loin, puis repartir.</figcaption>
       </figure>
     </div>
-    <p class="testbox"><b>Teste :</b> drapeau vert 🏁. Les 2 crabes montent et descendent, chacun à sa place.</p>
+    <div style="overflow-x:auto">
+    <table style="border-collapse:collapse;font-size:15px;min-width:320px">
+      <thead><tr style="background:var(--accent-soft)"><th style="text-align:left;padding:8px 12px">Sprite</th><th style="padding:8px 12px">mettre x à</th><th style="padding:8px 12px">glisser en (2 fois)</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:8px 12px"><b>Crab</b></td><td style="text-align:center;padding:8px 12px">-90</td><td style="text-align:center;padding:8px 12px">1.3</td></tr>
+        <tr style="background:var(--code)"><td style="padding:8px 12px"><b>Crab2</b></td><td style="text-align:center;padding:8px 12px"><b>20</b></td><td style="text-align:center;padding:8px 12px"><b>1.2</b></td></tr>
+        <tr><td style="padding:8px 12px"><b>Crab3</b></td><td style="text-align:center;padding:8px 12px"><b>130</b></td><td style="text-align:center;padding:8px 12px"><b>1.1</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="testbox"><b>Teste :</b> drapeau vert 🏁. Les 3 crabes montent et descendent, chacun à sa place et à sa vitesse. Il y a de la place pour le chat entre eux.</p>
   </section>
 
   <!-- ===== ÉTAPE 4 ===== -->
   <section id="etape-4">
     <div class="head"><span class="stepnum">4</span><h2>Touché : on perd une vie</h2></div>
     <ol class="todo">
-      <li>Clique sur le sprite <b>Sprite1</b> (le chat) et ajoute ce script.</li>
-      <li>Le bloc <b>= </b> est dans <span class="where" style="background:#40bf4a">Opérateurs</span>, le bloc rond <b>Vies</b> dans <span class="where" style="background:#ff8c1a">Variables</span>.</li>
+      <li>Clique sur le sprite <b>Sprite1</b> (le chat) et ajoute ces <b>2 scripts</b>.</li>
+      <li>Le bloc <b>&lt;</b> est dans <span class="where" style="background:#40bf4a">Opérateurs</span>, le bloc rond <b>Vies</b> dans <span class="where" style="background:#ff8c1a">Variables</span>.</li>
+      <li>Pour <b>stop autres scripts du sprite</b> : prends <b>stop tout</b> dans <span class="where" style="background:#ffab19">Contrôle</span>, clique sur sa petite flèche et choisis <b>autres scripts du sprite</b>. Tu peux alors accrocher des blocs en dessous.</li>
     </ol>
-    <p class="for sp-cat"><span class="dot"></span>Ce code va dans le sprite <b>Sprite1</b> (le chat)</p>
-    <div class="code sp-cat"><pre class="blocks">quand je reçois [touché v]
+    <p class="for sp-cat"><span class="dot"></span>Ces 2 codes vont dans le sprite <b>Sprite1</b> (le chat)</p>
+    <div class="code sp-cat">
+<pre class="blocks">quand je reçois [touché v]
 ajouter (-1) à [Vies v]
-aller à x: (-200) y: (0)
-si &lt;(Vies) = (0)&gt; alors
+aller à x: (-200) y: (0)</pre>
+<pre class="blocks">quand @greenFlag est cliqué
+attendre jusqu'à ce que &lt;(Vies) &lt; (1)&gt;
+stop [autres scripts du sprite v] :: control stack
 dire [Perdu !] pendant (2) secondes
-stop [tout v]
-fin</pre></div>
-    <p class="how">💡 Quand un crabe le touche, le chat <b>perd 1 vie</b> et <b>retourne au départ</b>. Comme il est loin du crabe, il ne perd qu'une seule vie à la fois. S'il n'a plus de vie : « Perdu ! » et <b>tout s'arrête</b> : les crabes, le chrono et le chat.</p>
+stop [tout v]</pre>
+    </div>
+    <p class="how">💡 Script de gauche : quand un crabe le touche, le chat <b>perd 1 vie</b> et <b>retourne au départ</b>.<br>Script de droite : il surveille les vies pendant toute la partie. Quand il n'en reste plus (<b>moins de 1</b>), <b>stop autres scripts du sprite</b> fige le chat tout de suite, il dit « Perdu ! », puis <b>tout s'arrête</b> : les crabes, le chrono et le chat.</p>
     <p class="testbox"><b>Teste :</b> fonce exprès sur un crabe. Les vies baissent de 1 et le chat repart à gauche. À 0 vie, c'est perdu.</p>
   </section>
 
@@ -365,7 +385,7 @@ fin</pre></div>
     <div class="head"><span class="stepnum">5</span><h2>Le chrono : 60 secondes</h2></div>
     <ol class="todo">
       <li>Toujours dans le sprite <b>Sprite1</b> (le chat), ajoute ce script.</li>
-      <li><b>répéter jusqu'à ce que</b> est dans <span class="where" style="background:#ffab19">Contrôle</span>.</li>
+      <li><b>répéter jusqu'à ce que</b> est dans <span class="where" style="background:#ffab19">Contrôle</span>. Le bloc <b>stop autres scripts du sprite</b> se prépare comme à l'étape 4.</li>
     </ol>
     <p class="for sp-cat"><span class="dot"></span>Ce code va dans le sprite <b>Sprite1</b> (le chat)</p>
     <div class="code sp-cat"><pre class="blocks">quand @greenFlag est cliqué
@@ -374,9 +394,10 @@ répéter jusqu'à ce que &lt;(Temps) = (0)&gt;
 attendre (1) secondes
 ajouter (-1) à [Temps v]
 fin
+stop [autres scripts du sprite v] :: control stack
 dire [Temps écoulé !] pendant (2) secondes
 stop [tout v]</pre></div>
-    <p class="how">💡 Le temps commence à 60. Chaque seconde, il baisse de 1 : 60, 59, 58… Quand il arrive à 0, c'est fini !</p>
+    <p class="how">💡 Le temps commence à 60. Chaque seconde, il baisse de 1 : 60, 59, 58… Quand il arrive à 0, le chat se fige (<b>stop autres scripts du sprite</b>), dit « Temps écoulé ! », puis tout s'arrête.</p>
     <p class="testbox"><b>Teste :</b> drapeau vert 🏁 et ne bouge pas. Le temps descend jusqu'à 0, puis le chat dit « Temps écoulé ! ».</p>
   </section>
 
@@ -390,9 +411,10 @@ stop [tout v]</pre></div>
     <p class="for sp-cat"><span class="dot"></span>Ce code va dans le sprite <b>Sprite1</b> (le chat)</p>
     <div class="code sp-cat"><pre class="blocks">quand @greenFlag est cliqué
 attendre jusqu'à ce que &lt;(abscisse x) &gt; (200)&gt;
+stop [autres scripts du sprite v] :: control stack
 dire [Gagné !] pendant (2) secondes
 stop [tout v]</pre></div>
-    <p class="how">💡 <b>abscisse x</b> dit où est le chat de gauche à droite. Quand il dépasse <b>200</b>, il est tout à droite : il a franchi l'arrivée ! <b>stop tout</b> arrête ensuite tout le jeu.</p>
+    <p class="how">💡 <b>abscisse x</b> dit où est le chat de gauche à droite. Quand il dépasse <b>200</b>, il est tout à droite : il a franchi l'arrivée ! Le chat se fige, dit « Gagné ! », puis <b>stop tout</b> arrête tout le jeu.</p>
     <p class="testbox"><b>Teste :</b> traverse toute la scène sans toucher de crabe. Le chat dit « Gagné ! ».</p>
   </section>
 
@@ -429,11 +451,11 @@ cacher</pre></div>
   <!-- ===== RÉCAP ===== -->
   <section id="recap">
     <div class="head"><span class="tag">Tout le code</span><h2>Le jeu complet, sprite par sprite</h2></div>
-    <p class="for sp-cat"><span class="dot"></span>Sprite <b>Sprite1</b> (le chat) : 5 scripts</p>
+    <p class="for sp-cat"><span class="dot"></span>Sprite <b>Sprite1</b> (le chat) : 6 scripts</p>
     <div class="code sp-cat">
 <pre class="blocks">quand @greenFlag est cliqué
 mettre [Vies v] à (3)
-mettre la taille à (40) % de la taille initiale
+mettre la taille à (30) % de la taille initiale
 fixer le sens de rotation [gauche-droite v]
 aller à x: (-200) y: (0)</pre>
 <pre class="blocks">quand @greenFlag est cliqué
@@ -455,30 +477,35 @@ fin
 fin</pre>
 <pre class="blocks">quand je reçois [touché v]
 ajouter (-1) à [Vies v]
-aller à x: (-200) y: (0)
-si &lt;(Vies) = (0)&gt; alors
+aller à x: (-200) y: (0)</pre>
+<pre class="blocks">quand @greenFlag est cliqué
+attendre jusqu'à ce que &lt;(Vies) &lt; (1)&gt;
+stop [autres scripts du sprite v] :: control stack
 dire [Perdu !] pendant (2) secondes
-stop [tout v]
-fin</pre>
+stop [tout v]</pre>
 <pre class="blocks">quand @greenFlag est cliqué
 mettre [Temps v] à (60)
 répéter jusqu'à ce que &lt;(Temps) = (0)&gt;
 attendre (1) secondes
 ajouter (-1) à [Temps v]
 fin
+stop [autres scripts du sprite v] :: control stack
 dire [Temps écoulé !] pendant (2) secondes
 stop [tout v]</pre>
 <pre class="blocks">quand @greenFlag est cliqué
 attendre jusqu'à ce que &lt;(abscisse x) &gt; (200)&gt;
+stop [autres scripts du sprite v] :: control stack
 dire [Gagné !] pendant (2) secondes
 stop [tout v]</pre>
     </div>
-    <p class="for sp-crab"><span class="dot"></span>Sprites <b>Crab</b> et <b>Crab2</b> : les mêmes 2 scripts (dans <b>Crab2</b>, 1.7 au lieu de 2)</p>
+    <p class="for sp-crab"><span class="dot"></span>Sprites <b>Crab</b>, <b>Crab2</b> et <b>Crab3</b> : les mêmes 2 scripts (x = <b>-90</b>, <b>20</b>, <b>130</b> et glisser en <b>1.3</b>, <b>1.2</b>, <b>1.1</b> secondes)</p>
     <div class="code sp-crab">
 <pre class="blocks">quand @greenFlag est cliqué
+mettre la taille à (35) % de la taille initiale
+mettre x à (-90)
 répéter indéfiniment
-glisser en (2) secondes à x: (abscisse x) y: (130)
-glisser en (2) secondes à x: (abscisse x) y: (-130)
+glisser en (1.3) secondes à x: (abscisse x) y: (130)
+glisser en (1.3) secondes à x: (abscisse x) y: (-130)
 fin</pre>
 <pre class="blocks">quand @greenFlag est cliqué
 répéter indéfiniment
